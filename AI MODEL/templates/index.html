@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Classifier (Real vs Fake)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <h1>Car Image Classifier</h1>
+    <p class="subtitle">Drag & drop car images to classify as real or fake.</p>
+
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload images">
+      <input id="fileInput" type="file" accept="image/*" multiple hidden />
+      <p><strong>Drop images here</strong></p>
+      <p>or click to select files</p>
+      <small>Supported: JPG, PNG, BMP, GIF, WebP</small>
+    </div>
+
+    <p class="hint">Model path: {{ model_path }}</p>
+
+    <section>
+      <h2>Results</h2>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
